@@ -2,4 +2,4 @@ This project is a Clojure implementation of the algorithms discussed in Hal Daum
 
 The psuedocode in the book is written in an imperative style, to show the way that you might implement it in a language like Python or Java.  Some parts of it imply manipulating mutable data types.  Idiomatic Clojure code tends to follow a more functional style, and tends to use more declarative data transformations, rather than imperative manipulation of mutable data, so some of the Clojure implementation will end up looking a bit different than the psuedocode.
 
-Continue on to [Chapter 1: Decision Trees](./Chapter-1:-Decision-Trees)
+Continue reading: [Project Setup](./Project-Setup)
