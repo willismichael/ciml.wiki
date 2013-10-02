@@ -6,7 +6,7 @@ In this section we'll implement the algorithms shown as psuedocode in Chapter 1,
 (require '[incanter.core :refer [dataset]])
 ```
 
-If you don't want to follow along step by step, just read the source code in decision_tree.clj and skip to [Testing](#testing).
+If you don't want to follow along step by step, just read the source code in decision_tree.clj and skip to [Testing](./Chapter-1%3A-Decision-Trees#testing).
 
 Create a dataset that represents the training data found in the appendix:
 
