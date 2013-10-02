@@ -1,5 +1,5 @@
 ## Table of Contents
 
-[Overview](./Overview)
+[Overview](wiki/Overview)
 
-[Chapter 1: Decision Trees](./Chapter-1:-Decision-Trees)
+[Chapter 1: Decision Trees](wiki/Chapter-1:-Decision-Trees)
