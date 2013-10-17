@@ -1,14 +1,14 @@
-## Get Leiningen
+### Get Leiningen
 
 [https://github.com/technomancy/leiningen#leiningen](https://github.com/technomancy/leiningen#leiningen)
 
-## Create the project:
+### Create the project:
 
 ```Bash
 ~$ lein new ciml
 ```
 
-## Dependencies
+### Dependencies
 
 We'll be using incanter and priority-map, edit ciml/project.clj and add the following dependenies: org.clojure/data.priority-map "0.0.2", incanter/incanter-core "1.5.4", and incanter/incanter-io "1.5.4".  The entire file should look like this:
 
@@ -23,7 +23,7 @@ We'll be using incanter and priority-map, edit ciml/project.clj and add the foll
                  [incanter/incanter-io "1.5.4"]])
 ```
 
-## Launch the REPL:
+### Launch the REPL:
 
 ```Bash
 ~/ciml$ lein repl
@@ -31,9 +31,9 @@ We'll be using incanter and priority-map, edit ciml/project.clj and add the foll
 
 From here on out, all of the code in the wiki can be entered into the REPL.  The REPL output is documented as semicolon-prefixed Clojure comments, starting with "; =>"
 
-## A quick look at the dependencies
+### A quick look at the dependencies
 
-### Priority Map
+#### Priority Map
 
 A priority-map orders its entries by their values (as opposed to sorted-map, which orders entries by keys):
 
@@ -50,7 +50,7 @@ What if we want the map ordered with the greatest value first?  A comparator fun
 ; => {"Bob" 42, "Alice" 38, "Charles" 32}
 ```
 
-### Incanter Datasets
+#### Incanter Datasets
 
 Incanter includes a nice concept called a dataset, which represents tabular data.  First require dataset and clojure.pprint, then create an incanter dataset and pretty-print it:
 
@@ -74,7 +74,7 @@ Incanter includes a nice concept called a dataset, which represents tabular data
 
 Notice that datasets are composed of clojure-native maps and lists, which means we can use the nice built-in clojure functions to manipulate them.
 
-### Selecting a single column
+#### Selecting a single column
 
 Since each row is simply a hashmap, and a keyword is a function that can get a value from a hashmap, we can use map to select a column of the dataset:
 
@@ -83,7 +83,7 @@ Since each row is simply a hashmap, and a keyword is a function that can get a v
 ; => (38 42 32)
 ```
 
-### Grouping rows
+#### Grouping rows
 
 If we want to group rows by the values in a given column, we can use group-by:
 
@@ -107,7 +107,7 @@ To simplify nesting, use the threading macro.  This is equivilant to the above e
 ;     ]}
 ```
 
-### Frequencies
+#### Frequencies
 
 Another nice function is frequencies, which returns a map of distinct items in a collection along with the number of times the given item appears in the collection.
 
