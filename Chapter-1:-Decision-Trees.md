@@ -1,4 +1,12 @@
-In this section we'll implement the algorithms shown as psuedocode in Chapter 1, DecisionTreeTrain and DecisionTreeTest.  Start up the REPL if you're not already there, and require priority-map, pprint, and incanter dataset:
+In this section we'll implement the algorithms shown as psuedocode in Chapter 1, DecisionTreeTrain and DecisionTreeTest.  If you want to follow along in the REPL, please either clone the repository or follow the steps in [Project Setup](./Project-Setup) if you haven't done so already.
+
+If you don't already have a REPL session open, start it from the project directory:
+```Bash
+cd ciml
+lein repl
+```
+
+Require priority-map, pprint, and incanter dataset:
 
 ```Clojure
 (require '[clojure.data.priority-map :refer :all])
@@ -6,7 +14,7 @@ In this section we'll implement the algorithms shown as psuedocode in Chapter 1,
 (require '[incanter.core :refer [dataset]])
 ```
 
-If you don't want to follow along step by step, just read the source code in decision_tree.clj and skip to [Testing](./Chapter-1%3A-Decision-Trees#testing).
+If you don't want to follow along step by step, just read the source code in [decision_tree.clj](../blob/master/src/ciml/decision_trees.clj) and skip to [Testing](./Chapter-1%3A-Decision-Trees#testing).
 
 Create a dataset that represents the training data found in the appendix:
 
@@ -350,37 +358,6 @@ Observe the output:
 ;       1 :like}}}
 ```
 
-The test function is simple:
-
-```Clojure
-(defn decision-tree-test [tree test-point]
-  (if (map? tree)
-    (decision-tree-test (tree (test-point (tree :feature))) test-point)
-    tree))
-```
-
-## Testing
-
-If you didn't follow along and implement all of the functions in the REPL, you can get them from the project:
-
-```Clojure
-(use 'ciml.decision-trees)
-```
-
-To test out the decision tree:
-
-```Clojure
-(-> training-data
-    decision-tree-train
-    (decision-tree-test {:ai? 0 :easy? 1 :morning? 0 :thy? 1 :sys? 1}))
-; => :hate
-
-(-> training-data
-    decision-tree-train
-    (decision-tree-test {:ai? 0 :easy? 0 :morning? 1 :thy? 1 :sys? 0}))
-; => :like
-```
-
 Later on the chapter suggests to modify the training function to accept a limit as a hyperparameter.  This is a simple modification of the original training function:
 
 ```Clojure
@@ -408,23 +385,60 @@ Later on the chapter suggests to modify the training function to accept a limit 
 ; => {:feature :sys?, 0 :like, 1 {:feature :ai?, 0 :hate, 1 :like}}
 ```
 
+The test function is simple:
+
+```Clojure
+(defn decision-tree-test [tree test-point]
+  (if (map? tree)
+    (decision-tree-test (tree (test-point (tree :feature))) test-point)
+    tree))
+```
+
+## Testing
+
+If you didn't follow along and implement all of the functions in the REPL, you can get them from the project:
+
+```Clojure
+(use 'ciml.decision-trees)
+(use 'incanter.core)
+```
+
+To test out the decision tree:
+
+```Clojure
+(-> training-data
+    decision-tree-train
+    (decision-tree-test {:ai? 0 :easy? 1 :morning? 0 :thy? 1 :sys? 1}))
+; => :hate
+
+(-> training-data
+    decision-tree-train
+    (decision-tree-test {:ai? 0 :easy? 0 :morning? 1 :thy? 1 :sys? 0}))
+; => :like
+```
+
 ### Just for fun
 
 ```Clojure
 (def dessert-decision-tree
   (decision-tree-train
    (dataset [:rating :chocolate? :vanilla? :strawberry?]
-            [2                 1         0            0]
-            [1                 0         1            0]
-            [1                 0         0            1]
-            [-1                0         1            1]       
-            [-2                1         1            1])))
+            [[2                1         0            0]
+             [1                0         1            0]
+             [1                0         0            1]
+             [-1               0         1            1]       
+             [-2               1         1            1]])))
 
-(decision-tree-test dessert-decision-tree {:strawberry 1, :chocolate 1, :vanilla 0})
+(decision-tree-test dessert-decision-tree {:strawberry? 1, :chocolate? 1, :vanilla? 0})
+; => :like
+(decision-tree-test dessert-decision-tree {:strawberry? 1, :chocolate? 1, :vanilla? 1})
+; => :hate
 ```
 
 ## Conclusion
 
 Not too bad, even after the in-depth discussion about implementing the algorithm, the implementation is under 100 lines of code, and that's including the sample training data and both versions of the training function.  Most of it is composed of small functions that are very specific and concise.
+
+This implementation does have its limitations however.  In particular, it only works for binary values.  If the training data includes nominal or continuous variables, it will result in a decision tree that returns nil for some inputs.
 
 More chapters to come later.
