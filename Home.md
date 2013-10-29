@@ -5,3 +5,5 @@
 [Project Setup](wiki/Project-Setup)
 
 [Chapter 1: Decision Trees](wiki/Chapter-1:-Decision-Trees)
+
+[Chapter 2: Geometry and Nearest Neighbors](./Chapter-2:-Geometry-and-Nearest-Neighbors)
