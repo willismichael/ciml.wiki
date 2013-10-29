@@ -6,4 +6,4 @@
 
 [Chapter 1: Decision Trees](wiki/Chapter-1:-Decision-Trees)
 
-[Chapter 2: Geometry and Nearest Neighbors](./Chapter-2:-Geometry-and-Nearest-Neighbors)
+[Chapter 2: Geometry and Nearest Neighbors](wiki/Chapter-2:-Geometry-and-Nearest-Neighbors)
