@@ -42,7 +42,7 @@ Take a look at a sample row in the dataset:
 
 Further investigation will show that there are three different species: setosa, versicolor, and virginica.  The dataset is primarily sorted by species, with fifty samples of each, making 150 samples in total.
 
-The chapter talks about using a subset of the data for training, and then using the rest as test data.  Let's say we want to use 100 samples as training data, and the remaining 50 samples as test data.  Incidentally, it will not work to simply use the first 100 samples as training data, because the training data would consist only of setosa and versicolor, and the training data would only consist of virginica.  The simple solution is to shuffle the dataset first, and then divide it into training data and test data.
+The chapter talks about using a subset of the data for training, and then using the rest as test data.  Let's say we want to use 100 samples as training data, and the remaining 50 samples as test data.  Incidentally, it will not work to simply use the first 100 samples as training data, because the training data would consist only of setosa and versicolor, and the test data would only consist of virginica, thus thwarting any attempt at testing.  The simple solution is to shuffle the dataset first, and then divide it into training data and test data.
 
 ```clojure
 (def iris (shuffle (:rows (get-dataset :iris))))
