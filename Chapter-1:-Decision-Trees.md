@@ -441,4 +441,4 @@ Not too bad, even after the in-depth discussion about implementing the algorithm
 
 This implementation does have its limitations however.  In particular, it only works for binary values.  If the training data includes nominal or continuous variables, it will result in a decision tree that returns nil for some inputs.
 
-More chapters to come later.
+[Chapter 2: Geometry and Nearest Neighbors](./Chapter-2:-Geometry-and-Nearest-Neighbors)
