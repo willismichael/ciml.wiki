@@ -6,7 +6,7 @@ cd ciml
 lein repl
 ```
 
-### K-Nearest Neighbor
+### K-Nearest Neighbors
 
 Require priority-map, pprint, and incanter's get-dataset and euclidean-distance functions:
 
